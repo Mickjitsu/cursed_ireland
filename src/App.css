@@ -90,6 +90,29 @@ button {
   color: #c4c0b5;
 }
 
+
+.locations-section input {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  padding: 15px 20px;
+  background: #20251f;
+  border: 1px solid #393e33;
+  color: #f1ebdd;
+  font-size: 16px;
+  outline: none;
+}
+
+.locations-section input:focus {
+  border-color: #b59a66;
+}
+
+.locations-section input::placeholder {
+  color: #99958a;
+}
+
+
 @media (max-width: 768px) {
   .locations-grid {
     grid-template-columns: 1fr;
