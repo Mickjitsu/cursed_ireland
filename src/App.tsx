@@ -12,6 +12,7 @@ import LocationsPage from './pages/LocationsPage'
 import MythologyPage from './pages/MythologyPage'
 import DarkHistoryPage from './pages/DarkHistoryPage'
 import UnknownPage from './pages/UnknownPage'
+import LocationDetailPage from './pages/LocationDetailPage'
 
 import './App.css'
 
@@ -38,6 +39,10 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/locations" element={<LocationsPage />} />
+        <Route
+          path="/locations/:slug"
+          element={<LocationDetailPage />}
+        />
         <Route path="/mythology" element={<MythologyPage />} />
         <Route path="/dark-history" element={<DarkHistoryPage />} />
         <Route path="/unknown" element={<UnknownPage />} />

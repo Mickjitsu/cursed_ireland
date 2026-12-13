@@ -1,26 +1,63 @@
 
+import { Link } from 'react-router-dom'
+
 type LocationCardProps = {
+  slug: string
   name: string
   county: string
   category: string
   description: string
+  image: string
+  imageAlt: string
 }
 
 function LocationCard({
+  slug,
   name,
   county,
   category,
-  description
+  description,
+  image,
+  imageAlt
 }: LocationCardProps) {
+
   return (
     <article className="location-card">
-      <span>{category}</span>
 
-      <h3>{name}</h3>
+      <Link
+        to={`/locations/${slug}`}
+        className="location-image-link"
+      >
+        <img
+          src={image}
+          alt={imageAlt}
+          className="location-image"
+        />
+      </Link>
 
-      <p>{county}</p>
+      <div className="location-card-content">
 
-      <p>{description}</p>
+        <span className="location-category">
+          {category}
+        </span>
+
+        <h3>{name}</h3>
+
+        <p className="location-county">
+          {county}
+        </p>
+
+        <p>{description}</p>
+
+        <Link
+          to={`/locations/${slug}`}
+          className="location-link"
+        >
+          Discover more →
+        </Link>
+
+      </div>
+
     </article>
   )
 }
