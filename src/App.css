@@ -290,6 +290,135 @@ button {
     gap: 15px;
   }
 }
+/*leaflet map*/
+
+/* Dark Ireland interactive map */
+
+.ireland-map {
+  width: 100%;
+  height: 550px;
+  background-color: #171a16;
+  border: 1px solid #393e33;
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #20251f;
+  color: #f1ebdd;
+  border-radius: 4px;
+}
+
+.leaflet-popup-tip {
+  background: #20251f;
+}
+
+.leaflet-popup-content a {
+  color: #b59a66;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+}
+
+@media (max-width: 600px) {
+  .ireland-map {
+    height: 400px;
+  }
+}
+
+
+/* Dark Ireland Explorer */
+
+.explorer-page {
+  background: #171a16;
+  min-height: 100vh;
+  color: #f1ebdd;
+  padding-bottom: 80px;
+}
+
+.explorer-heading {
+  text-align: center;
+  padding: 80px 20px 55px;
+}
+
+.explorer-heading span {
+  color: #b59a66;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.explorer-heading h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  margin: 20px 0;
+}
+
+.explorer-heading p {
+  color: #c4c0b5;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.explorer-map-section {
+  max-width: 1300px;
+  padding: 0 30px;
+  margin: 0 auto;
+}
+
+.explorer-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 20px;
+}
+
+.explorer-controls h2,
+.explorer-locations h2 {
+  color: #f1ebdd;
+  font-size: 27px;
+}
+
+.explorer-controls select {
+  padding: 12px 16px;
+  background: #20251f;
+  border: 1px solid #393e33;
+  color: #f1ebdd;
+  cursor: pointer;
+}
+
+.map-count {
+  color: #b59a66;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.explorer-locations {
+  max-width: 1300px;
+  padding: 0 30px;
+  margin: 70px auto 0;
+}
+
+.explorer-locations h2 {
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .explorer-heading {
+    padding: 55px 20px 40px;
+  }
+
+  .explorer-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .explorer-controls select {
+    width: 100%;
+  }
+}
+
 
 .page-layout {
   max-width: 1200px;
