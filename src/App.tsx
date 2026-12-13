@@ -1,86 +1,49 @@
 
-import { useState } from 'react'
-import './App.css'
-import Hero from './components/Hero'
-import LocationCard from './components/LocationCard'
 
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from 'react-router-dom'
+
+import HomePage from './pages/HomePage'
+import LocationsPage from './pages/LocationsPage'
+import MythologyPage from './pages/MythologyPage'
+import DarkHistoryPage from './pages/DarkHistoryPage'
+import UnknownPage from './pages/UnknownPage'
+
+import './App.css'
 
 function App() {
-
-  const [search, setSearch] = useState('')
-
-  const locations = [
-    {
-      name: 'Leap Castle',
-      county: 'County Offaly',
-      category: 'Haunted History',
-      description: 'One of Ireland\'s most notorious castles, surrounded by centuries of dark history and supernatural folklore.'
-    },
-    {
-      name: 'The Hellfire Club',
-      county: 'County Dublin',
-      category: 'Occult Folklore',
-      description: 'An atmospheric hilltop ruin associated with stories of strange gatherings and supernatural encounters.'
-    },
-    {
-      name: 'Dunluce Castle',
-      county: 'County Antrim',
-      category: 'Dark History',
-      description: 'A dramatic medieval castle perched above the Atlantic, with a history of conflict and tragedy.'
-    },
-    {
-      name: "Belfast Castle",
-      county: "County Antrim",
-      category: "Dark History",
-      description: "A beautiful castle situated at the foot of the famous cave hill in Belfast."
-    },
-    {
-      name: "The Rock of Cashel",
-      county: "County Tipperary",
-      category: "Dark History",
-      description: "A historic site with a rich history, including tales of battles and legends." 
-    }
-  ]
-
-  const filteredLocations = locations.filter((location) =>
-    location.name.toLowerCase().includes(search.toLowerCase()) || location.county.toLowerCase().includes(search.toLowerCase())
-  )
-
   return (
-    <>
-      <Hero />
+    <BrowserRouter>
 
-      <section className="locations-section">
+      <nav className="navbar">
 
-        <h2>Explore the darker side of Ireland</h2>
+        <Link to="/" className="logo">
+          DARK IRELAND
+        </Link>
 
-        <input
-          type="text"
-          placeholder="Search for a location..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-
-        <div className="locations-grid">
-
-          {filteredLocations.map((location) => (
-            <LocationCard
-              key={location.name}
-              name={location.name}
-              county={location.county}
-              category={location.category}
-              description={location.description}
-            />
-          ))}
-
+        <div className="nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/locations">Haunted Locations</Link>
+          <Link to="/mythology">Mythology</Link>
+          <Link to="/dark-history">Dark History</Link>
+          <Link to="/unknown">The Unknown</Link>
         </div>
 
-        {filteredLocations.length === 0 && (
-          <p>No locations found. Try another search.</p>
-        )}
+      </nav>
 
-      </section>
-    </>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/locations" element={<LocationsPage />} />
+        <Route path="/mythology" element={<MythologyPage />} />
+        <Route path="/dark-history" element={<DarkHistoryPage />} />
+        <Route path="/unknown" element={<UnknownPage />} />
+      </Routes>
+
+    </BrowserRouter>
   )
 }
 
