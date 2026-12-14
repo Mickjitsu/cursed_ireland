@@ -17,6 +17,13 @@ h1 {
   text-transform: uppercase;
 }
 
+.location-header {
+  font-size: 64px;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  height: 250px;
+  padding-top: 50px;
+}
 h2 {
   color: #b59a66;
   font-style: italic;

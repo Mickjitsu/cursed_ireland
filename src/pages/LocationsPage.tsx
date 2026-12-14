@@ -13,7 +13,9 @@ function LocationsPage() {
     'All',
     'Haunted History',
     'Occult Folklore',
-    'Dark History'
+    'Dark History',
+    'Ancient Mysteries',
+    'Mythology & Folklore'
   ]
 
   const filteredLocations = locations.filter((location) => {
@@ -29,9 +31,9 @@ function LocationsPage() {
       <section className="explorer-heading">
 
         <span>EXPLORE THE UNKNOWN</span>
-
-        <h1>The Dark Ireland Explorer</h1>
-
+        <div className="location-header">
+          <h1>The Dark Ireland Explorer</h1>
+        </div>
         <p>
           Discover haunted locations, ancient legends
           and forgotten histories across Ireland.

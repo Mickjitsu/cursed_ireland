@@ -36,8 +36,8 @@ export const locations: Location[] = [
       'An atmospheric hilltop ruin associated with stories of strange gatherings and supernatural encounters.',
     history:
       'The building on Montpelier Hill was constructed in the eighteenth century. It later became associated with stories of occult gatherings and alleged supernatural activity.',
-    image: '/images/leap.webp',
-    imageAlt: 'Leap Castle in County Offaly',
+    image: '/images/hellfire-club.jpg',
+    imageAlt: 'The Hellfire Club in County Dublin',
     latitude: 53.236,
     longitude: -6.293
   },
@@ -50,8 +50,8 @@ export const locations: Location[] = [
       'A dramatic medieval castle perched above the Atlantic, with a history of conflict and tragedy.',
     history:
       'Dunluce Castle was an important stronghold on the north coast of Ireland. Its history includes the MacDonnell family and the eventual abandonment of the castle.',
-    image: '/images/leap.webp',
-    imageAlt: 'Leap Castle in County Offaly',
+    image: '/images/dunluce-castle.jpg',
+    imageAlt: 'Dunluce Castle on the north coast of Ireland',
     latitude: 55.209,
     longitude: 6.579
   },
@@ -135,7 +135,7 @@ export const locations: Location[] = [
     category: 'Dark History',
     description: 'A vast Victorian cemetery containing the graves of some of Ireland’s most influential historical figures.',
     history: 'Established in 1832, Glasnevin Cemetery became an important burial ground for people of different religious backgrounds. It contains the graves of figures including Daniel O’Connell, Michael Collins and Éamon de Valera, reflecting Ireland’s complex political and social history.',
-    image: '/images/glasnevin-cemetery.jpg',
+    image: '/images/glasnevin-cemetary.jpg',
     imageAlt: 'Historic gravestones and monuments at Glasnevin Cemetery',
     latitude: 53.3730,
     longitude: -6.2810
