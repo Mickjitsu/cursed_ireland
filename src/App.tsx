@@ -1,5 +1,3 @@
-
-
 import {
   BrowserRouter,
   Routes,
@@ -13,6 +11,9 @@ import MythologyPage from './pages/MythologyPage'
 import DarkHistoryPage from './pages/DarkHistoryPage'
 import UnknownPage from './pages/UnknownPage'
 import LocationDetailPage from './pages/LocationDetailPage'
+
+import ProtectedRoute from './components/ProtectedRoute'
+import AdminLoginPage from './pages/AdminLoginPage'
 
 import './App.css'
 
@@ -46,6 +47,20 @@ function App() {
         <Route path="/mythology" element={<MythologyPage />} />
         <Route path="/dark-history" element={<DarkHistoryPage />} />
         <Route path="/unknown" element={<UnknownPage />} />
+
+        {/* Admin login */}
+        <Route
+          path="/admin/login"
+          element={<AdminLoginPage />}
+        />
+
+        {/* Protected admin routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/admin"
+            element={<div>Admin dashboard coming soon.</div>}
+          />
+        </Route>
       </Routes>
 
     </BrowserRouter>

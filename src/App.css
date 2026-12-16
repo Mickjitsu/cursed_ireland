@@ -509,3 +509,82 @@ button {
   margin: 0 auto;
   padding: 60px 30px;
 }
+
+/* Login page*/
+
+/* Admin Login */
+
+.admin-login-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.admin-login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: #1c211e;
+  border: 1px solid #3a403b;
+  border-radius: 10px;
+}
+
+.admin-login-container h1 {
+  color: #b59a66;
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.admin-login-container h2 {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.admin-login-container > p {
+  text-align: center;
+  color: #bdbdbd;
+  margin-bottom: 30px;
+}
+
+.admin-login-container .form-group {
+  margin-bottom: 20px;
+}
+
+.admin-login-container label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.admin-login-container input {
+  width: 100%;
+  padding: 12px;
+  background: #111512;
+  border: 1px solid #454c46;
+  border-radius: 5px;
+  color: #f1ebdd;
+  box-sizing: border-box;
+}
+
+.admin-login-container button {
+  width: 100%;
+  padding: 13px;
+  background: #b59a66;
+  color: #151915;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-login-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  color: #ff8585;
+  margin-bottom: 15px;
+}
