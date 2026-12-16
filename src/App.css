@@ -18,11 +18,13 @@ h1 {
 }
 
 .location-header {
+  max-width: 900px;
+  margin: 0 auto;
   font-size: 64px;
-  letter-spacing: 10px;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  height: 250px;
-  padding-top: 50px;
+  height: auto;
+  padding: 0;
 }
 h2 {
   color: #b59a66;
@@ -60,12 +62,60 @@ button {
   font-size: 32px;
 }
 
+.home-featured-heading {
+  max-width: 1200px;
+  margin: 0 auto 16px;
+  color: #f1ebdd;
+  font-size: 26px;
+  text-align: left;
+}
+
 .locations-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.home-locations-grid {
+  display: flex;
+  overflow-x: auto;
+  gap: 24px;
+  padding: 8px 4px 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #b59a66 #20251f;
+}
+
+.home-locations-grid:focus-visible {
+  outline: 2px solid #b59a66;
+  outline-offset: 4px;
+}
+
+.home-locations-grid .location-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+}
+
+.view-all-locations {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 0 auto;
+  color: #b59a66;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-all-locations span {
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.view-all-locations:hover span {
+  transform: translateX(4px);
 }
 
 .location-card {
@@ -246,6 +296,14 @@ button {
   .locations-grid {
     grid-template-columns: 1fr;
   }
+
+  .home-locations-grid {
+    display: flex;
+  }
+
+  .home-locations-grid .location-card {
+    flex-basis: min(320px, 85%);
+  }
 }
 
 
@@ -357,7 +415,10 @@ button {
 
 .explorer-heading h1 {
   font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  letter-spacing: clamp(2px, 0.5vw, 6px);
   margin: 20px 0;
+  overflow-wrap: anywhere;
 }
 
 .explorer-heading p {
@@ -411,9 +472,25 @@ button {
   margin-bottom: 30px;
 }
 
+.province-group + .province-group {
+  margin-top: 48px;
+}
+
+.province-group h3 {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  color: #b59a66;
+  font-size: 22px;
+  text-align: left;
+}
+
 @media (max-width: 600px) {
   .explorer-heading {
     padding: 55px 20px 40px;
+  }
+
+  .explorer-heading h1 {
+    letter-spacing: 2px;
   }
 
   .explorer-controls {

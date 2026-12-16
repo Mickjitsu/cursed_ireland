@@ -5,6 +5,8 @@ import { locations } from '../data/locations'
 import LocationMap from '../components/LocationMap'
 import LocationCard from '../components/LocationCard'
 
+const provinceOrder = ['Ulster', 'Munster', 'Leinster', 'Connacht']
+
 function LocationsPage() {
 
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -24,6 +26,13 @@ function LocationsPage() {
       location.category === selectedCategory
     )
   })
+
+  const locationsByProvince = filteredLocations.reduce((groups, location) => {
+    const provinceLocations = groups.get(location.province) ?? []
+    provinceLocations.push(location)
+    groups.set(location.province, provinceLocations)
+    return groups
+  }, new Map<string, typeof locations>())
 
   return (
     <main className="explorer-page">
@@ -76,22 +85,30 @@ function LocationsPage() {
 
         <h2>Discover these locations</h2>
 
-        <div className="locations-grid">
-
-          {filteredLocations.map((location) => (
-            <LocationCard
-              key={location.slug}
-              slug={location.slug}
-              name={location.name}
-              county={location.county}
-              category={location.category}
-              description={location.description}
-              image={location.image}
-              imageAlt={location.imageAlt}
-            />
+        {Array.from(locationsByProvince.entries())
+          .sort(
+            ([provinceA], [provinceB]) =>
+              provinceOrder.indexOf(provinceA) - provinceOrder.indexOf(provinceB)
+          )
+          .map(([province, provinceLocations]) => (
+            <section className="province-group" key={province}>
+              <h3>{province}</h3>
+              <div className="locations-grid">
+                {provinceLocations.map((location) => (
+                  <LocationCard
+                    key={location.slug}
+                    slug={location.slug}
+                    name={location.name}
+                    county={location.county}
+                    category={location.category}
+                    description={location.description}
+                    image={location.image}
+                    imageAlt={location.imageAlt}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
-
-        </div>
 
         {filteredLocations.length === 0 && (
           <p>No locations found in this category.</p>

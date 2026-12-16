@@ -3,6 +3,7 @@ export type Location = {
   slug: string
   name: string
   county: string
+  province: string
   category: string
   description: string
   history: string
@@ -17,6 +18,7 @@ export const locations: Location[] = [
     slug: 'leap-castle',
     name: 'Leap Castle',
     county: 'County Offaly',
+    province: 'Leinster',
     category: 'Haunted History',
     description:
       'One of Ireland\'s most notorious castles, surrounded by centuries of dark history and supernatural folklore.',
@@ -31,6 +33,7 @@ export const locations: Location[] = [
     slug: 'hellfire-club',
     name: 'The Hellfire Club',
     county: 'County Dublin',
+    province: 'Leinster',
     category: 'Occult Folklore',
     description:
       'An atmospheric hilltop ruin associated with stories of strange gatherings and supernatural encounters.',
@@ -45,6 +48,7 @@ export const locations: Location[] = [
     slug: 'dunluce-castle',
     name: 'Dunluce Castle',
     county: 'County Antrim',
+    province: 'Ulster',
     category: 'Dark History',
     description:
       'A dramatic medieval castle perched above the Atlantic, with a history of conflict and tragedy.',
@@ -60,6 +64,7 @@ export const locations: Location[] = [
     slug: 'loftus-hall',
     name: 'Loftus Hall',
     county: 'County Wexford',
+    province: 'Leinster',
     category: 'Haunted History',
     description: 'A grand mansion on the Hook Peninsula, famous for one of Ireland’s most chilling supernatural legends.',
     history: 'The house has a long history associated with the Tottenham family. Its most famous legend tells of a mysterious visitor who arrived during a card game and was eventually revealed to be the Devil. This is folklore rather than an established historical event.',
@@ -72,6 +77,7 @@ export const locations: Location[] = [
     slug: 'ballygally-castle',
     name: 'Ballygally Castle',
     county: 'County Antrim',
+    province: 'Ulster',
     category: 'Haunted History',
     description: 'A historic coastal castle overlooking Ballygally Bay, associated with one of Northern Ireland’s best-known ghost stories.',
     history: 'Built in the seventeenth century, Ballygally Castle is associated with the legend of Lady Isabella Shaw, whose ghost is said to haunt the building. The story is part of the castle’s supernatural folklore.',
@@ -84,6 +90,7 @@ export const locations: Location[] = [
     slug: 'crom-castle',
     name: 'Crom Castle',
     county: 'County Fermanagh',
+    province: 'Ulster',
     category: 'Dark History',
     description: 'A secluded estate beside Upper Lough Erne, surrounded by ancient woodland, islands and atmospheric lakeside scenery.',
     history: 'The Crom estate has been associated with the Earls of Erne and the Crichton family for generations. Its history reflects the development of landed estates in Ireland, alongside the political and social changes that shaped the country.',
@@ -96,6 +103,7 @@ export const locations: Location[] = [
     slug: 'carrowkeel',
     name: 'Carrowkeel Megalithic Cemetery',
     county: 'County Sligo',
+    province: 'Connacht',
     category: 'Ancient Mysteries',
     description: 'A remote collection of prehistoric passage tombs overlooking the dramatic Bricklieve Mountains.',
     history: 'Carrowkeel is a Neolithic passage tomb complex dating back approximately five thousand years. Its burial chambers and monumental landscape offer a glimpse into the beliefs and burial practices of prehistoric communities.',
@@ -108,6 +116,7 @@ export const locations: Location[] = [
     slug: 'hill-of-tara',
     name: 'Hill of Tara',
     county: 'County Meath',
+    province: 'Leinster',
     category: 'Mythology & Folklore',
     description: 'An ancient ceremonial landscape associated with Ireland’s legendary High Kings and the supernatural traditions of Irish mythology.',
     history: 'The Hill of Tara was an important prehistoric and early medieval ceremonial centre. Irish tradition connects it with the High Kings, the sovereignty goddess and legendary figures such as Cormac mac Airt. Its archaeological remains reflect a much older history than the surviving legends alone.',
@@ -120,6 +129,7 @@ export const locations: Location[] = [
     slug: 'drombeg-stone-circle',
     name: 'Drombeg Stone Circle',
     county: 'County Cork',
+    province: 'Munster',
     category: 'Ancient Mysteries',
     description: 'A prehistoric stone circle set within the atmospheric countryside of West Cork, associated with ancient ceremonial practices.',
     history: 'Drombeg is a recumbent stone circle dating to the Bronze Age. An archaeological complex nearby includes a fulacht fiadh, traditionally interpreted as a prehistoric cooking site. The precise purpose of the circle remains uncertain.',
@@ -132,6 +142,7 @@ export const locations: Location[] = [
     slug: 'glasnevin-cemetery',
     name: 'Glasnevin Cemetery',
     county: 'County Dublin',
+    province: 'Leinster',
     category: 'Dark History',
     description: 'A vast Victorian cemetery containing the graves of some of Ireland’s most influential historical figures.',
     history: 'Established in 1832, Glasnevin Cemetery became an important burial ground for people of different religious backgrounds. It contains the graves of figures including Daniel O’Connell, Michael Collins and Éamon de Valera, reflecting Ireland’s complex political and social history.',
@@ -144,6 +155,7 @@ export const locations: Location[] = [
     slug: 'dunmore-cave',
     name: 'Dunmore Cave',
     county: 'County Kilkenny',
+    province: 'Leinster',
     category: 'Dark History',
     description: 'A spectacular limestone cave system with a dark historical association dating back to the Viking period.',
     history: 'Dunmore Cave contains archaeological evidence of activity over many centuries. Medieval accounts, particularly the Annals of the Four Masters, associate the cave with a massacre during a Viking raid in 928 AD. The archaeological site and the written accounts provide a fascinating connection between natural history and Ireland’s violent past.',
@@ -156,6 +168,7 @@ export const locations: Location[] = [
     slug: 'aillwee-cave',
     name: 'Aillwee Cave',
     county: 'County Clare',
+    province: 'Munster',
     category: 'Ancient Mysteries',
     description: 'An underground world beneath the Burren, containing dramatic limestone formations and evidence of ancient animal life.',
     history: 'Aillwee Cave is part of the remarkable karst landscape of the Burren. Its underground passages contain stalactites, stalagmites and the remains of prehistoric animals, including brown bears. The cave provides a glimpse into Ireland’s ancient natural environment.',
@@ -168,6 +181,7 @@ export const locations: Location[] = [
     slug: 'glendalough',
     name: 'Glendalough',
     county: 'County Wicklow',
+    province: 'Leinster',
     category: 'Mythology & Folklore',
     description: 'An atmospheric glacial valley containing an ancient monastic settlement, surrounded by mountains, forests and dark lakes.',
     history: 'Glendalough was founded by St Kevin in the sixth century and developed into an important monastic centre. Its landscape contains churches, a famous round tower and ancient burial grounds. The valley is also associated with Irish religious traditions and stories of St Kevin.',

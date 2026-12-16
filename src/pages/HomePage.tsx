@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import '../App.css'
 import Hero from '../components/Hero'
 import LocationCard from '../components/LocationCard'
@@ -16,6 +17,7 @@ const filteredLocations = locations.filter((location) =>
     .toLowerCase()
     .includes(search.toLowerCase())
 )
+const visibleLocations = filteredLocations.slice(0, 6)
 
   return (
     <>
@@ -32,10 +34,17 @@ const filteredLocations = locations.filter((location) =>
           onChange={(event) => setSearch(event.target.value)}
         />
 
-        <div className="locations-grid">
+        <h3 className="home-featured-heading">Haunted locations</h3>
+
+        <div
+          className="locations-grid home-locations-grid"
+          role="region"
+          aria-label="Featured locations"
+          tabIndex={0}
+        >
 
           
-            {filteredLocations.map((location) => (
+            {visibleLocations.map((location) => (
                 <LocationCard
                     key={location.slug}
                     slug={location.slug}
@@ -52,6 +61,10 @@ const filteredLocations = locations.filter((location) =>
         {filteredLocations.length === 0 && (
           <p>No locations found. Try another search.</p>
         )}
+
+        <Link to="/locations" className="view-all-locations">
+          View all locations <span aria-hidden="true">→</span>
+        </Link>
 
       </section>
     </>
