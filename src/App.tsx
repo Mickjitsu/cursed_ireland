@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -14,6 +15,9 @@ import LocationDetailPage from './pages/LocationDetailPage'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminLoginPage from './pages/AdminLoginPage'
+import AdminDashboardPage from './pages/AdminDashboardPage'
+import AdminLocationsPage from './pages/AdminLocationsPage'
+import AdminAddLocationPage from './pages/AdminAddLocationPage'
 
 import './App.css'
 
@@ -22,7 +26,6 @@ function App() {
     <BrowserRouter>
 
       <nav className="navbar">
-
         <Link to="/" className="logo">
           DARK IRELAND
         </Link>
@@ -34,10 +37,11 @@ function App() {
           <Link to="/dark-history">Dark History</Link>
           <Link to="/unknown">The Unknown</Link>
         </div>
-
       </nav>
 
       <Routes>
+
+        {/* Public website routes */}
         <Route path="/" element={<HomePage />} />
         <Route path="/locations" element={<LocationsPage />} />
         <Route
@@ -58,9 +62,20 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route
             path="/admin"
-            element={<div>Admin dashboard coming soon.</div>}
+            element={<AdminDashboardPage />}
+          />
+
+          <Route
+            path="/admin/locations"
+            element={<AdminLocationsPage />}
+          />
+
+          <Route
+            path="/admin/locations/new"
+            element={<AdminAddLocationPage />}
           />
         </Route>
+
       </Routes>
 
     </BrowserRouter>
