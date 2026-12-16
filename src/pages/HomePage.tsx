@@ -3,11 +3,10 @@ import { Link } from 'react-router-dom'
 import '../App.css'
 import Hero from '../components/Hero'
 import LocationCard from '../components/LocationCard'
-import { locations } from '../data/locations'
-
+import { useLocations } from '../hooks/useLocations'
 
 function HomePage() {
-
+  const { locations, loading, error } = useLocations()
   const [search, setSearch] = useState('')
 
   
@@ -19,6 +18,13 @@ const filteredLocations = locations.filter((location) =>
 )
 const visibleLocations = filteredLocations.slice(0, 6)
 
+if (loading) {
+  return <p>Loading locations...</p>
+}
+
+if (error) {
+  return <p>Unable to load locations: {error}</p>
+}
   return (
     <>
       <Hero />
@@ -70,5 +76,6 @@ const visibleLocations = filteredLocations.slice(0, 6)
     </>
   )
 }
+
 
 export default HomePage

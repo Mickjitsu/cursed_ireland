@@ -1,13 +1,14 @@
-
 import { useState } from 'react'
 import 'leaflet/dist/leaflet.css'
-import { locations } from '../data/locations'
+import { useLocations } from '../hooks/useLocations'
 import LocationMap from '../components/LocationMap'
 import LocationCard from '../components/LocationCard'
 
 const provinceOrder = ['Ulster', 'Munster', 'Leinster', 'Connacht']
 
 function LocationsPage() {
+
+  const { locations, loading, error } = useLocations()
 
   const [selectedCategory, setSelectedCategory] = useState('All')
 
@@ -20,6 +21,13 @@ function LocationsPage() {
     'Mythology & Folklore'
   ]
 
+  if (loading) {
+  return <p>Loading locations...</p>
+}
+
+if (error) {
+  return <p>Unable to load locations: {error}</p>
+}
   const filteredLocations = locations.filter((location) => {
     return (
       selectedCategory === 'All' ||
